@@ -105,7 +105,7 @@ toronto-ttc-delays/
 ├── sql/analysis.sql       # every question, answered in SQL
 ├── data/                  # raw and clean data (not committed)
 ├── outputs/               # SQL results (CSV)
-├── images/                # charts for this README
+└── images/                # charts for this README
 ```
 
 ## Contact
