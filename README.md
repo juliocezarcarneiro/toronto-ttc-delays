@@ -106,7 +106,6 @@ toronto-ttc-delays/
 ├── data/                  # raw and clean data (not committed)
 ├── outputs/               # SQL results (CSV)
 ├── images/                # charts for this README
-└── assets/                # banner
 ```
 
 ## Contact
