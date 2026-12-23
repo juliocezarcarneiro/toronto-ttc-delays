@@ -1,0 +1,11 @@
+station,line,delays,delay_minutes,rank
+KIPLING,Line 2 Bloor Danforth,1064,6248.0,1
+KENNEDY,Line 2 Bloor Danforth,1053,6059.0,2
+BLOOR-YONGE,Line 1 Yonge University,965,5870.0,3
+EGLINTON,Line 1 Yonge University,831,5705.0,4
+FINCH,Line 1 Yonge University,895,5326.0,5
+WILSON,Line 1 Yonge University,784,4947.0,6
+DAVISVILLE,Line 1 Yonge University,616,4462.0,7
+LAWRENCE,Line 1 Yonge University,452,3858.0,8
+WARDEN,Line 2 Bloor Danforth,445,3844.0,9
+BLOOR-YONGE,Line 2 Bloor Danforth,561,3813.0,10

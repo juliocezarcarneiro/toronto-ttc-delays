@@ -1,0 +1,6 @@
+cause_group,delays,delay_minutes,share_pct,avg_minutes
+Passenger medical and other,10142,70645.0,34.5,7.0
+Security and passenger conduct,7196,60768.0,29.6,8.4
+"Track, signals and power",4740,41225.0,20.1,8.7
+Train equipment,2473,16614.0,8.1,6.7
+Train operations,2872,15800.0,7.7,5.5

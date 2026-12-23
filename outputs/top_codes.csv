@@ -1,0 +1,16 @@
+code,cause_group,delays,delay_minutes,share_pct,avg_minutes
+SUDP,Security and passenger conduct,3393,21970.0,10.7,6.5
+MUIR,Passenger medical and other,2030,14207.0,6.9,7.0
+SUO,Security and passenger conduct,1439,12987.0,6.3,9.0
+SUUT,Security and passenger conduct,1012,12948.0,6.3,12.8
+PUOPO,"Track, signals and power",2095,11054.0,5.4,5.3
+MUI,Passenger medical and other,979,10953.0,5.3,11.2
+MUPAA,Passenger medical and other,2353,9652.0,4.7,4.1
+MUSAN,Passenger medical and other,1271,5754.0,2.8,4.5
+MUPR1,Passenger medical and other,72,5734.0,2.8,79.6
+PUTWZ,"Track, signals and power",468,5508.0,2.7,11.8
+TUO,Train operations,920,5295.0,2.6,5.8
+MUPLB,Passenger medical and other,143,4698.0,2.3,32.9
+SUAP,Security and passenger conduct,414,4482.0,2.2,10.8
+MUO,Passenger medical and other,673,4141.0,2.0,6.2
+MUDD,Passenger medical and other,561,3454.0,1.7,6.2
