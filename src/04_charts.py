@@ -7,13 +7,14 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT, IMG = ROOT / "outputs", ROOT / "images"
-NAVY, GOLD, GREY, INK, MUTED = "#0B2545", "#C9A227", "#C9D3E0", "#1A1A1A", "#5B6B7F"
+# One accent colour for the point of each chart, grey for context
+NAVY, GOLD, GREY, INK, MUTED = "#C3C9D1", "#1F4E79", "#D0D5DB", "#1F2328", "#6B7280"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 11, "axes.edgecolor": GREY,
+    "font.family": ["Inter", "DejaVu Sans"], "font.size": 11, "axes.edgecolor": GREY,
     "axes.spines.top": False, "axes.spines.right": False, "axes.titlelocation": "left",
-    "axes.titleweight": "bold", "axes.titlesize": 15, "axes.titlecolor": INK,
-    "xtick.color": MUTED, "ytick.color": MUTED, "figure.dpi": 200,
+    "axes.titleweight": "medium", "axes.titlesize": 16, "axes.titlecolor": INK,
+    "xtick.color": MUTED, "ytick.color": MUTED, "figure.dpi": 200, "savefig.dpi": 300,
 })
 
 
@@ -67,6 +68,10 @@ def main():
     ax.set_xticks(range(0, 24, 2), [f"{x}:00" for x in range(0, 24, 2)])
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.set_ylabel("Delay minutes", color=MUTED)
+    ax.yaxis.grid(True, color="#ECEEF1", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
     ax.annotate("Service start: over half is track,\nsignal and power problems",
                 xy=(6, h.delay_minutes[6]), xytext=(9.5, h.delay_minutes[6] * 0.97),
                 color=INK, fontsize=10, arrowprops=dict(arrowstyle="-", color=MUTED))

@@ -2,11 +2,9 @@
 
 # Toronto Subway Delays: What to Fix First
 
-**Toronto's subway lost 3,418 hours to delays between January 2024 and November 2026. Most of that time was lost to passenger incidents, not broken trains, and the worst hour of the weekday is 6 AM, not rush hour.**
+Toronto's subway lost 3,418 hours to delays between January 2024 and November 2026. Most of that time was lost to passenger incidents, not broken trains, and the worst hour of the weekday is 6 AM, not rush hour.
 
-![SQL](https://img.shields.io/badge/SQL-1F4E79?style=flat-square&logo=postgresql&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-1F4E79?style=flat-square&logo=duckdb&logoColor=white) ![Python](https://img.shields.io/badge/Python-1F4E79?style=flat-square&logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-1F4E79?style=flat-square&logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-1F4E79?style=flat-square&logoColor=white)
-
-![64% of lost subway time starts with a passenger incident](images/1-causes.png)
+<sub>SQL · DuckDB · Python · pandas · Matplotlib</sub>
 
 ---
 
@@ -14,13 +12,45 @@
 
 The TTC publishes every subway delay: when it happened, where, on which line, what caused it and how many minutes it held the train. If the TTC had budget for one or two fixes, where would they win back the most time for riders?
 
-> **Where and when do subway delays cost riders the most time, and what should the TTC fix first?**
+> Where and when do subway delays cost riders the most time, and what should the TTC fix first?
 
 - Which lines lose the most time?
 - Which hours of the day are worst?
 - Which causes and stations drive the lost minutes?
 
-## The answer
+## Approach
+
+1. Download the TTC Subway Delay Data from the City of Toronto Open Data portal with Python (`src/01_download.py`).
+2. Clean the two files into one table with pandas (`src/02_clean.py`): standard column names, dates and hours, one name per station (for example VMC and Vaughan MC become one), one name per line, and duplicates removed. Rows that describe a whole line, a yard or a stretch between stations are kept for the totals but left out of the station ranking.
+3. Analyze in SQL with DuckDB (`sql/analysis.sql`): delay minutes by line, weekday hour, cause and station, window functions for shares and ranks, and a fair year over year compare on January to November only. Results are saved to `outputs/`.
+4. Chart the findings with Matplotlib (`src/04_charts.py`), each chart titled with its takeaway.
+
+### Notes on the data
+
+- A delay here is any incident that held a train for at least one minute. Incidents logged with zero minutes are left out of the totals.
+- Cause groups come from the first letter of the TTC delay code: S for security and passenger conduct, M for passenger medical and other, P for track, signals and power, E for train equipment, T for train operations.
+- Delay minutes measure how long the train was held, not how many riders were on it. A rush hour delay affects more people than a 6 AM one, so the morning finding is about reliability, not rider count.
+- Line 3 Scarborough closed in July 2023 and is left out.
+
+<details>
+<summary>Top delay codes</summary>
+
+| Code | Cause | Delays | Minutes | Avg minutes |
+|---|---|---:|---:|---:|
+| SUDP | Disorderly passenger | 3,393 | 21,970 | 6.5 |
+| MUIR | Ill or injured passenger on train | 2,030 | 14,207 | 7.0 |
+| SUO | Passenger, other | 1,439 | 12,987 | 9.0 |
+| SUUT | Person at track level | 1,012 | 12,948 | 12.8 |
+| PUOPO | Train door monitoring | 2,095 | 11,054 | 5.3 |
+| MUI | Ill or injured passenger, transported | 979 | 10,953 | 11.2 |
+| MUPAA | Passenger alarm, no problem found | 2,353 | 9,652 | 4.1 |
+| MUPR1 | Priority One, train in contact with a person | 72 | 5,734 | 79.6 |
+
+Full results are in `outputs/top_codes.csv`. Code names follow the TTC delay code list published with the dataset.
+
+</details>
+
+## Key findings
 
 | Finding | Number | What it means |
 |---|---:|---|
@@ -53,38 +83,6 @@ The TTC publishes every subway delay: when it happened, where, on which line, wh
 | Medium | Keep cutting the time to clear each incident | It already fell from 7.7 to 7.1 minutes, and that is what brought 2026 down |
 | Low | Track people at track level as its own metric | Rare, but each one holds trains for almost 13 minutes |
 
-## Approach
-
-1. **Download** the TTC Subway Delay Data from the City of Toronto Open Data portal with Python (`src/01_download.py`).
-2. **Clean** the two files into one table with pandas (`src/02_clean.py`): standard column names, dates and hours, one name per station (for example VMC and Vaughan MC become one), one name per line, and duplicates removed. Rows that describe a whole line, a yard or a stretch between stations are kept for the totals but left out of the station ranking.
-3. **Analyze in SQL** with DuckDB (`sql/analysis.sql`): delay minutes by line, weekday hour, cause and station, window functions for shares and ranks, and a fair year over year compare on January to November only. Results are saved to `outputs/`.
-4. **Chart** the findings with Matplotlib (`src/04_charts.py`), each chart titled with its takeaway.
-
-### Notes on the data
-
-- A delay here is any incident that held a train for at least one minute. Incidents logged with zero minutes are left out of the totals.
-- Cause groups come from the first letter of the TTC delay code: S for security and passenger conduct, M for passenger medical and other, P for track, signals and power, E for train equipment, T for train operations.
-- Delay minutes measure how long the train was held, not how many riders were on it. A rush hour delay affects more people than a 6 AM one, so the morning finding is about reliability, not rider count.
-- Line 3 Scarborough closed in July 2023 and is left out.
-
-<details>
-<summary>Top delay codes</summary>
-
-| Code | Cause | Delays | Minutes | Avg minutes |
-|---|---|---:|---:|---:|
-| SUDP | Disorderly passenger | 3,393 | 21,970 | 6.5 |
-| MUIR | Ill or injured passenger on train | 2,030 | 14,207 | 7.0 |
-| SUO | Passenger, other | 1,439 | 12,987 | 9.0 |
-| SUUT | Person at track level | 1,012 | 12,948 | 12.8 |
-| PUOPO | Train door monitoring | 2,095 | 11,054 | 5.3 |
-| MUI | Ill or injured passenger, transported | 979 | 10,953 | 11.2 |
-| MUPAA | Passenger alarm, no problem found | 2,353 | 9,652 | 4.1 |
-| MUPR1 | Priority One, train in contact with a person | 72 | 5,734 | 79.6 |
-
-Full results are in `outputs/top_codes.csv`. Code names follow the TTC delay code list published with the dataset.
-
-</details>
-
 ## How to run
 
 ```bash
@@ -115,5 +113,5 @@ toronto-ttc-delays/
 
 ## Contact
 
-**Julio Carneiro** · Data Analyst · Toronto, ON
+Julio Carneiro · Data Analyst · Toronto, ON
 [LinkedIn](https://www.linkedin.com/in/juliocezarcarneiro/) · [Portfolio](https://github.com/juliocezarcarneiro) · [Email](mailto:juliocezarcarneiro@outlook.com)
