@@ -1,5 +1,3 @@
-![Toronto Subway Delays](assets/banner.svg)
-
 # Toronto Subway Delays: What to Fix First
 
 Toronto's subway lost 3,418 hours to delays between January 2024 and November 2026. Most of that time was lost to passenger incidents, not broken trains, and the worst hour of the weekday is 6 AM, not rush hour.
