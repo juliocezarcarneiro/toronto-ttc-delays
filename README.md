@@ -110,6 +110,7 @@ toronto-ttc-delays/
 ├── data/                  # raw and clean data (not committed)
 ├── outputs/               # SQL results (CSV)
 ├── docs/                  # delay explorer page (GitHub Pages)
+├── index.html             # sends the Pages address to docs/
 └── images/                # charts for this README
 ```
 
