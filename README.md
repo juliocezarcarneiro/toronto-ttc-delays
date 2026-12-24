@@ -4,6 +4,8 @@ Toronto's subway lost 3,418 hours to delays between January 2024 and November 20
 
 <sub>SQL · DuckDB · Python · pandas · Matplotlib</sub>
 
+[Open the delay explorer](https://juliocezarcarneiro.github.io/toronto-ttc-delays/) to pick a line, a station or an hour and see the time lost there.
+
 ---
 
 ## Business problem
@@ -89,6 +91,7 @@ python src/01_download.py    # or download the files by hand into data/raw/
 python src/02_clean.py
 python src/03_analyze.py
 python src/04_charts.py
+python src/05_site_data.py   # data for the explorer page in docs/
 ```
 
 The raw files are not in this repo. They are on the [TTC Subway Delay Data](https://open.toronto.ca/dataset/ttc-subway-delay-data/) page of the City of Toronto Open Data portal. This analysis uses the 2024 file and the file covering 2025 onward, through November 30, 2026.
@@ -101,10 +104,12 @@ toronto-ttc-delays/
 │   ├── 01_download.py     # fetch the files from the open data portal
 │   ├── 02_clean.py        # combine, clean and standardize
 │   ├── 03_analyze.py      # run the SQL in DuckDB, save results
-│   └── 04_charts.py       # README charts
+│   ├── 04_charts.py       # README charts
+│   └── 05_site_data.py    # data for the explorer page
 ├── sql/analysis.sql       # every question, answered in SQL
 ├── data/                  # raw and clean data (not committed)
 ├── outputs/               # SQL results (CSV)
+├── docs/                  # delay explorer page (GitHub Pages)
 └── images/                # charts for this README
 ```
 

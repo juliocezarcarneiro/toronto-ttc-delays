@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toronto subway delay explorer · Julio Carneiro</title>
+<meta name="description" content="Pick a TTC subway line, a station or an hour of the weekday and see how much time is lost to delays there, January 2024 to November 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="name" href="https://github.com/juliocezarcarneiro">Julio Carneiro</a>
+    <a class="gh" href="https://github.com/juliocezarcarneiro/toronto-ttc-delays">View the analysis on GitHub</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">TTC subway, January 2024 to November 2026</p>
+      <h1>Toronto subway delay explorer</h1>
+      <p class="lede">Pick a line, a station or an hour of the weekday and see how much time the subway loses to delays there. Built from every delay of one minute or more that the TTC published for these 35 months.</p>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="explore">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="line" aria-selected="true">Line</button>
+        <button role="tab" data-tab="station" aria-selected="false">Station</button>
+        <button role="tab" data-tab="hour" aria-selected="false">Hour</button>
+      </div>
+
+      <div class="picker" id="picker"></div>
+
+      <div class="answer">
+        <p class="kicker" id="aKicker"></p>
+        <p class="big" id="aBig"></p>
+        <p class="sub" id="aSub"></p>
+      </div>
+
+      <div class="chart" id="chart"></div>
+      <p class="small note" id="chartNote"></p>
+    </section>
+
+    <section class="block">
+      <h2>Month by month</h2>
+      <p class="small">Hours lost to delays each month, all lines.</p>
+      <div class="chart" id="months"></div>
+    </section>
+
+    <section class="block">
+      <h2>What causes the lost time</h2>
+      <p class="small">Share of all delay minutes by cause, grouped from the TTC delay codes.</p>
+      <div class="chart" id="causes"></div>
+    </section>
+
+    <section class="method">
+      <h2>About the data</h2>
+      <p>The numbers come from the TTC Subway Delay Data on the City of Toronto Open Data portal, cleaned in Python and analyzed in SQL. A delay is any incident that held a train for at least one minute. Minutes measure how long trains were held, not how many riders were on them, so a delay at 6 AM counts the same as one at 5 PM.</p>
+      <p>Stations are the ten that lose the most time. Rows that describe a whole line, a yard or a stretch between stations count in the line totals but not in the station list. Hours are weekdays only, so rush hour is not diluted by weekends.</p>
+      <ul class="sources">
+        <li><span>Source data</span> <a href="https://open.toronto.ca/dataset/ttc-subway-delay-data/">TTC Subway Delay Data, City of Toronto Open Data</a></li>
+        <li><span>Cleaning, SQL and findings</span> <a href="https://github.com/juliocezarcarneiro/toronto-ttc-delays">toronto-ttc-delays on GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Julio Carneiro, a data analyst in Toronto. I help businesses find where they lose time and money and what to fix first.</p>
+    <p class="links"><a href="https://github.com/juliocezarcarneiro">GitHub</a><a href="https://www.linkedin.com/in/juliocezarcarneiro/">LinkedIn</a><a href="https://juliocezarcarneiro.github.io/restaurant-margin-check/">Restaurant margin check</a></p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
