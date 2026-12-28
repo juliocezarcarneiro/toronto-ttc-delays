@@ -1,0 +1,10 @@
+line,year,delays,delay_minutes,change_pct
+Line 1 Yonge University,2024,5196,38218,
+Line 1 Yonge University,2025,4595,35025,-8.4
+Line 1 Yonge University,2026,4747,31468,-10.2
+Line 2 Bloor Danforth,2024,3109,25238,
+Line 2 Bloor Danforth,2025,3320,24555,-2.7
+Line 2 Bloor Danforth,2026,3829,29219,19.0
+Line 4 Sheppard,2024,267,2431,
+Line 4 Sheppard,2025,331,2995,23.2
+Line 4 Sheppard,2026,374,2495,-16.7

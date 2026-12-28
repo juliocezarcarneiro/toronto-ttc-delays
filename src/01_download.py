@@ -10,7 +10,7 @@ import urllib.request
 PACKAGE = "ttc-subway-delay-data"
 API = "https://ckan0.cf.opendata.inc.toronto.ca/api/3/action/package_show?id=" + PACKAGE
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
-YEARS = ("2023", "2024", "2025", "2026", "code", "readme")
+YEARS = ("2024", "2025", "2026", "2027", "code", "readme")   # the analysis starts in January 2024
 
 
 def main() -> None:

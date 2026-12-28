@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toronto subway delay explorer · Julio Carneiro</title>
-<meta name="description" content="Pick a TTC subway line, a station or an hour of the weekday and see how much time is lost to delays there, January 2024 to November 2026.">
+<meta name="description" content="Pick a TTC subway line, a station or an hour of the weekday and see how much time is lost to delays there.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
@@ -20,9 +20,9 @@
 
   <main>
     <section class="intro">
-      <p class="eyebrow">TTC subway, January 2024 to November 2026</p>
+      <p class="eyebrow" id="period">TTC subway</p>
       <h1>Toronto subway delay explorer</h1>
-      <p class="lede">Pick a line, a station or an hour of the weekday and see how much time the subway loses to delays there. Built from every delay of one minute or more that the TTC published for these 35 months.</p>
+      <p class="lede" id="lede">Pick a line, a station or an hour of the weekday and see how much time the subway loses to delays there. Built from every delay of one minute or more that the TTC published for these months.</p>
     </section>
 
     <section class="stats" id="stats"></section>
@@ -47,6 +47,18 @@
     </section>
 
     <section class="block">
+      <h2>Where the most riders are held</h2>
+      <p class="small">Weekday delay minutes weighed by how many customers use each station, in thousands of customers. An estimate, to rank stations.</p>
+      <div class="chart" id="riders"></div>
+    </section>
+
+    <section class="block">
+      <h2>Is it getting better?</h2>
+      <p class="small">Hours lost on each line, <span id="trendMonths"></span> of each year.</p>
+      <div class="chart" id="trend"></div>
+    </section>
+
+    <section class="block">
       <h2>Month by month</h2>
       <p class="small">Hours lost to delays each month, all lines.</p>
       <div class="chart" id="months"></div>
@@ -60,10 +72,11 @@
 
     <section class="method">
       <h2>About the data</h2>
-      <p>The numbers come from the TTC Subway Delay Data on the City of Toronto Open Data portal, cleaned in Python and analyzed in SQL. A delay is any incident that held a train for at least one minute. Minutes measure how long trains were held, not how many riders were on them, so a delay at 6 AM counts the same as one at 5 PM.</p>
+      <p>The numbers come from the TTC Subway Delay Data on the City of Toronto Open Data portal, cleaned in Python and analyzed in SQL. A delay is any incident that held a train for at least one minute. Minutes measure how long trains were held, not how many riders were on them. The rider ranking adds that with the TTC's count of customers per station on a typical weekday. It treats every hour alike, so it is a guide to where, not to when.</p>
       <p>Stations are the ten that lose the most time. Rows that describe a whole line, a yard or a stretch between stations count in the line totals but not in the station list. Hours are weekdays only, so rush hour is not diluted by weekends.</p>
       <ul class="sources">
         <li><span>Source data</span> <a href="https://open.toronto.ca/dataset/ttc-subway-delay-data/">TTC Subway Delay Data, City of Toronto Open Data</a></li>
+        <li><span>Customers per station</span> <a href="https://pw.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Transparency-and-accountability/Subway-Ridership-20232024.pdf">TTC Subway Ridership 2023-2024</a></li>
         <li><span>Cleaning, SQL and findings</span> <a href="https://github.com/juliocezarcarneiro/toronto-ttc-delays">toronto-ttc-delays on GitHub</a></li>
       </ul>
     </section>

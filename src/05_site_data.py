@@ -24,6 +24,8 @@ def main() -> None:
         "hours": records("by_hour_weekday"),
         "months": [{**m, "month": str(m["month"])[:7]} for m in records("by_month")],
         "causes": records("by_cause_group"),
+        "riders": records("station_riders")[:10],
+        "trend": pd.read_csv(OUT / "line_trend.csv").astype(object).where(lambda d: d.notna(), None).to_dict(orient="records"),
     }
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.json").write_text(json.dumps(data, indent=1))

@@ -1,8 +1,8 @@
 {
  "summary": {
   "delays": 27423,
-  "delay_minutes": 205052.0,
-  "delay_hours": 3418.0,
+  "delay_minutes": 205052,
+  "delay_hours": 3418,
   "avg_minutes": 7.5,
   "first_day": "2024-01-01",
   "last_day": "2026-11-30"
@@ -11,21 +11,21 @@
   {
    "line": "Line 1 Yonge University",
    "delays": 15481,
-   "delay_minutes": 112351.0,
+   "delay_minutes": 112351,
    "share_pct": 54.8,
    "avg_minutes": 7.3
   },
   {
    "line": "Line 2 Bloor Danforth",
    "delays": 10928,
-   "delay_minutes": 84427.0,
+   "delay_minutes": 84427,
    "share_pct": 41.2,
    "avg_minutes": 7.7
   },
   {
    "line": "Line 4 Sheppard",
    "delays": 1014,
-   "delay_minutes": 8274.0,
+   "delay_minutes": 8274,
    "share_pct": 4.0,
    "avg_minutes": 8.2
   }
@@ -35,70 +35,70 @@
    "station": "KIPLING",
    "line": "Line 2 Bloor Danforth",
    "delays": 1064,
-   "delay_minutes": 6248.0,
+   "delay_minutes": 6248,
    "rank": 1
   },
   {
    "station": "KENNEDY",
    "line": "Line 2 Bloor Danforth",
    "delays": 1053,
-   "delay_minutes": 6059.0,
+   "delay_minutes": 6059,
    "rank": 2
   },
   {
    "station": "BLOOR-YONGE",
    "line": "Line 1 Yonge University",
    "delays": 965,
-   "delay_minutes": 5870.0,
+   "delay_minutes": 5870,
    "rank": 3
   },
   {
    "station": "EGLINTON",
    "line": "Line 1 Yonge University",
    "delays": 831,
-   "delay_minutes": 5705.0,
+   "delay_minutes": 5705,
    "rank": 4
   },
   {
    "station": "FINCH",
    "line": "Line 1 Yonge University",
    "delays": 895,
-   "delay_minutes": 5326.0,
+   "delay_minutes": 5326,
    "rank": 5
   },
   {
    "station": "WILSON",
    "line": "Line 1 Yonge University",
    "delays": 784,
-   "delay_minutes": 4947.0,
+   "delay_minutes": 4947,
    "rank": 6
   },
   {
    "station": "DAVISVILLE",
    "line": "Line 1 Yonge University",
    "delays": 616,
-   "delay_minutes": 4462.0,
+   "delay_minutes": 4462,
    "rank": 7
   },
   {
    "station": "LAWRENCE",
    "line": "Line 1 Yonge University",
    "delays": 452,
-   "delay_minutes": 3858.0,
+   "delay_minutes": 3858,
    "rank": 8
   },
   {
    "station": "WARDEN",
    "line": "Line 2 Bloor Danforth",
    "delays": 445,
-   "delay_minutes": 3844.0,
+   "delay_minutes": 3844,
    "rank": 9
   },
   {
    "station": "BLOOR-YONGE",
    "line": "Line 2 Bloor Danforth",
    "delays": 561,
-   "delay_minutes": 3813.0,
+   "delay_minutes": 3813,
    "rank": 10
   }
  ],
@@ -106,360 +106,527 @@
   {
    "hour": 0,
    "delays": 603,
-   "delay_minutes": 5054.0,
-   "minutes_per_day": 12.3
+   "delay_minutes": 5054,
+   "minutes_per_day": 6.6
   },
   {
    "hour": 1,
    "delays": 571,
-   "delay_minutes": 4679.0,
-   "minutes_per_day": 12.0
+   "delay_minutes": 4679,
+   "minutes_per_day": 6.1
   },
   {
    "hour": 2,
    "delays": 84,
-   "delay_minutes": 817.0,
-   "minutes_per_day": 11.2
+   "delay_minutes": 817,
+   "minutes_per_day": 1.1
   },
   {
    "hour": 3,
    "delays": 6,
-   "delay_minutes": 37.0,
-   "minutes_per_day": 6.2
+   "delay_minutes": 37,
+   "minutes_per_day": 0.0
   },
   {
    "hour": 4,
    "delays": 13,
-   "delay_minutes": 713.0,
-   "minutes_per_day": 54.8
+   "delay_minutes": 713,
+   "minutes_per_day": 0.9
   },
   {
    "hour": 5,
    "delays": 946,
-   "delay_minutes": 9234.0,
-   "minutes_per_day": 19.3
+   "delay_minutes": 9234,
+   "minutes_per_day": 12.1
   },
   {
    "hour": 6,
    "delays": 1462,
-   "delay_minutes": 10781.0,
-   "minutes_per_day": 17.5
+   "delay_minutes": 10781,
+   "minutes_per_day": 14.2
   },
   {
    "hour": 7,
    "delays": 1139,
-   "delay_minutes": 6865.0,
-   "minutes_per_day": 12.7
+   "delay_minutes": 6865,
+   "minutes_per_day": 9.0
   },
   {
    "hour": 8,
    "delays": 1316,
-   "delay_minutes": 7619.0,
-   "minutes_per_day": 12.5
+   "delay_minutes": 7619,
+   "minutes_per_day": 10.0
   },
   {
    "hour": 9,
    "delays": 934,
-   "delay_minutes": 6552.0,
-   "minutes_per_day": 12.8
+   "delay_minutes": 6552,
+   "minutes_per_day": 8.6
   },
   {
    "hour": 10,
    "delays": 832,
-   "delay_minutes": 5847.0,
-   "minutes_per_day": 12.2
+   "delay_minutes": 5847,
+   "minutes_per_day": 7.7
   },
   {
    "hour": 11,
    "delays": 872,
-   "delay_minutes": 6591.0,
-   "minutes_per_day": 12.9
+   "delay_minutes": 6591,
+   "minutes_per_day": 8.7
   },
   {
    "hour": 12,
    "delays": 842,
-   "delay_minutes": 6715.0,
-   "minutes_per_day": 13.5
+   "delay_minutes": 6715,
+   "minutes_per_day": 8.8
   },
   {
    "hour": 13,
    "delays": 961,
-   "delay_minutes": 6845.0,
-   "minutes_per_day": 12.8
+   "delay_minutes": 6845,
+   "minutes_per_day": 9.0
   },
   {
    "hour": 14,
    "delays": 1069,
-   "delay_minutes": 7410.0,
-   "minutes_per_day": 13.6
+   "delay_minutes": 7410,
+   "minutes_per_day": 9.7
   },
   {
    "hour": 15,
    "delays": 1200,
-   "delay_minutes": 7936.0,
-   "minutes_per_day": 13.2
+   "delay_minutes": 7936,
+   "minutes_per_day": 10.4
   },
   {
    "hour": 16,
    "delays": 1354,
-   "delay_minutes": 9129.0,
-   "minutes_per_day": 15.1
+   "delay_minutes": 9129,
+   "minutes_per_day": 12.0
   },
   {
    "hour": 17,
    "delays": 1411,
-   "delay_minutes": 9593.0,
-   "minutes_per_day": 15.5
+   "delay_minutes": 9593,
+   "minutes_per_day": 12.6
   },
   {
    "hour": 18,
    "delays": 1088,
-   "delay_minutes": 8438.0,
-   "minutes_per_day": 15.2
+   "delay_minutes": 8438,
+   "minutes_per_day": 11.1
   },
   {
    "hour": 19,
    "delays": 933,
-   "delay_minutes": 7139.0,
-   "minutes_per_day": 14.0
+   "delay_minutes": 7139,
+   "minutes_per_day": 9.4
   },
   {
    "hour": 20,
    "delays": 914,
-   "delay_minutes": 7563.0,
-   "minutes_per_day": 14.5
+   "delay_minutes": 7563,
+   "minutes_per_day": 9.9
   },
   {
    "hour": 21,
    "delays": 875,
-   "delay_minutes": 6452.0,
-   "minutes_per_day": 13.0
+   "delay_minutes": 6452,
+   "minutes_per_day": 8.5
   },
   {
    "hour": 22,
    "delays": 888,
-   "delay_minutes": 6873.0,
-   "minutes_per_day": 13.1
+   "delay_minutes": 6873,
+   "minutes_per_day": 9.0
   },
   {
    "hour": 23,
    "delays": 805,
-   "delay_minutes": 6614.0,
-   "minutes_per_day": 13.9
+   "delay_minutes": 6614,
+   "minutes_per_day": 8.7
   }
  ],
  "months": [
   {
    "month": "2024-01",
    "delays": 883,
-   "delay_minutes": 6352.0
+   "delay_minutes": 6352
   },
   {
    "month": "2024-02",
    "delays": 747,
-   "delay_minutes": 5469.0
+   "delay_minutes": 5469
   },
   {
    "month": "2024-03",
    "delays": 812,
-   "delay_minutes": 6498.0
+   "delay_minutes": 6498
   },
   {
    "month": "2024-04",
    "delays": 780,
-   "delay_minutes": 6479.0
+   "delay_minutes": 6479
   },
   {
    "month": "2024-05",
    "delays": 857,
-   "delay_minutes": 6410.0
+   "delay_minutes": 6410
   },
   {
    "month": "2024-06",
    "delays": 620,
-   "delay_minutes": 4641.0
+   "delay_minutes": 4641
   },
   {
    "month": "2024-07",
    "delays": 690,
-   "delay_minutes": 5780.0
+   "delay_minutes": 5780
   },
   {
    "month": "2024-08",
    "delays": 853,
-   "delay_minutes": 6591.0
+   "delay_minutes": 6591
   },
   {
    "month": "2024-09",
    "delays": 745,
-   "delay_minutes": 5758.0
+   "delay_minutes": 5758
   },
   {
    "month": "2024-10",
    "delays": 806,
-   "delay_minutes": 6306.0
+   "delay_minutes": 6306
   },
   {
    "month": "2024-11",
    "delays": 779,
-   "delay_minutes": 5603.0
+   "delay_minutes": 5603
   },
   {
    "month": "2024-12",
    "delays": 814,
-   "delay_minutes": 6955.0
+   "delay_minutes": 6955
   },
   {
    "month": "2025-01",
    "delays": 808,
-   "delay_minutes": 6381.0
+   "delay_minutes": 6381
   },
   {
    "month": "2025-02",
    "delays": 915,
-   "delay_minutes": 7059.0
+   "delay_minutes": 7059
   },
   {
    "month": "2025-03",
    "delays": 800,
-   "delay_minutes": 6302.0
+   "delay_minutes": 6302
   },
   {
    "month": "2025-04",
    "delays": 750,
-   "delay_minutes": 6052.0
+   "delay_minutes": 6052
   },
   {
    "month": "2025-05",
    "delays": 731,
-   "delay_minutes": 5432.0
+   "delay_minutes": 5432
   },
   {
    "month": "2025-06",
    "delays": 664,
-   "delay_minutes": 5117.0
+   "delay_minutes": 5117
   },
   {
    "month": "2025-07",
    "delays": 688,
-   "delay_minutes": 5597.0
+   "delay_minutes": 5597
   },
   {
    "month": "2025-08",
    "delays": 741,
-   "delay_minutes": 5127.0
+   "delay_minutes": 5127
   },
   {
    "month": "2025-09",
    "delays": 613,
-   "delay_minutes": 4179.0
+   "delay_minutes": 4179
   },
   {
    "month": "2025-10",
    "delays": 704,
-   "delay_minutes": 5150.0
+   "delay_minutes": 5150
   },
   {
    "month": "2025-11",
    "delays": 832,
-   "delay_minutes": 6179.0
+   "delay_minutes": 6179
   },
   {
    "month": "2025-12",
    "delays": 841,
-   "delay_minutes": 6453.0
+   "delay_minutes": 6453
   },
   {
    "month": "2026-01",
    "delays": 987,
-   "delay_minutes": 9541.0
+   "delay_minutes": 9541
   },
   {
    "month": "2026-02",
    "delays": 749,
-   "delay_minutes": 5816.0
+   "delay_minutes": 5816
   },
   {
    "month": "2026-03",
    "delays": 834,
-   "delay_minutes": 5789.0
+   "delay_minutes": 5789
   },
   {
    "month": "2026-04",
    "delays": 889,
-   "delay_minutes": 7157.0
+   "delay_minutes": 7157
   },
   {
    "month": "2026-05",
    "delays": 865,
-   "delay_minutes": 5612.0
+   "delay_minutes": 5612
   },
   {
    "month": "2026-06",
    "delays": 875,
-   "delay_minutes": 5538.0
+   "delay_minutes": 5538
   },
   {
    "month": "2026-07",
    "delays": 822,
-   "delay_minutes": 4782.0
+   "delay_minutes": 4782
   },
   {
    "month": "2026-08",
    "delays": 678,
-   "delay_minutes": 4147.0
+   "delay_minutes": 4147
   },
   {
    "month": "2026-09",
    "delays": 748,
-   "delay_minutes": 4607.0
+   "delay_minutes": 4607
   },
   {
    "month": "2026-10",
    "delays": 742,
-   "delay_minutes": 5164.0
+   "delay_minutes": 5164
   },
   {
    "month": "2026-11",
    "delays": 761,
-   "delay_minutes": 5029.0
+   "delay_minutes": 5029
   }
  ],
  "causes": [
   {
    "cause_group": "Passenger medical and other",
    "delays": 10142,
-   "delay_minutes": 70645.0,
+   "delay_minutes": 70645,
    "share_pct": 34.5,
    "avg_minutes": 7.0
   },
   {
    "cause_group": "Security and passenger conduct",
    "delays": 7196,
-   "delay_minutes": 60768.0,
+   "delay_minutes": 60768,
    "share_pct": 29.6,
    "avg_minutes": 8.4
   },
   {
    "cause_group": "Track, signals and power",
    "delays": 4740,
-   "delay_minutes": 41225.0,
+   "delay_minutes": 41225,
    "share_pct": 20.1,
    "avg_minutes": 8.7
   },
   {
    "cause_group": "Train equipment",
    "delays": 2473,
-   "delay_minutes": 16614.0,
+   "delay_minutes": 16614,
    "share_pct": 8.1,
    "avg_minutes": 6.7
   },
   {
    "cause_group": "Train operations",
    "delays": 2872,
-   "delay_minutes": 15800.0,
+   "delay_minutes": 15800,
    "share_pct": 7.7,
    "avg_minutes": 5.5
+  }
+ ],
+ "riders": [
+  {
+   "station": "BLOOR-YONGE",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 156643,
+   "delays": 764,
+   "delay_minutes": 4644,
+   "customers_held": 621752,
+   "rank_by_customers": 1,
+   "rank_by_minutes": 3
+  },
+  {
+   "station": "BLOOR-YONGE",
+   "line": "Line 2 Bloor Danforth",
+   "weekday_customers": 121531,
+   "delays": 429,
+   "delay_minutes": 2953,
+   "customers_held": 306736,
+   "rank_by_customers": 2,
+   "rank_by_minutes": 9
+  },
+  {
+   "station": "UNION",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 136515,
+   "delays": 350,
+   "delay_minutes": 2403,
+   "customers_held": 280381,
+   "rank_by_customers": 3,
+   "rank_by_minutes": 21
+  },
+  {
+   "station": "FINCH",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 70775,
+   "delays": 698,
+   "delay_minutes": 4243,
+   "customers_held": 256665,
+   "rank_by_customers": 4,
+   "rank_by_minutes": 5
+  },
+  {
+   "station": "EGLINTON",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 60814,
+   "delays": 662,
+   "delay_minutes": 4456,
+   "customers_held": 231613,
+   "rank_by_customers": 5,
+   "rank_by_minutes": 4
+  },
+  {
+   "station": "ST GEORGE",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 101128,
+   "delays": 398,
+   "delay_minutes": 2650,
+   "customers_held": 229051,
+   "rank_by_customers": 6,
+   "rank_by_minutes": 15
+  },
+  {
+   "station": "ST GEORGE",
+   "line": "Line 2 Bloor Danforth",
+   "weekday_customers": 108866,
+   "delays": 330,
+   "delay_minutes": 2311,
+   "customers_held": 215034,
+   "rank_by_customers": 7,
+   "rank_by_minutes": 24
+  },
+  {
+   "station": "KIPLING",
+   "line": "Line 2 Bloor Danforth",
+   "weekday_customers": 49392,
+   "delays": 794,
+   "delay_minutes": 4771,
+   "customers_held": 201410,
+   "rank_by_customers": 8,
+   "rank_by_minutes": 1
+  },
+  {
+   "station": "KENNEDY",
+   "line": "Line 2 Bloor Danforth",
+   "weekday_customers": 42881,
+   "delays": 809,
+   "delay_minutes": 4647,
+   "customers_held": 170315,
+   "rank_by_customers": 9,
+   "rank_by_minutes": 2
+  },
+  {
+   "station": "TMU",
+   "line": "Line 1 Yonge University",
+   "weekday_customers": 72406,
+   "delays": 351,
+   "delay_minutes": 2243,
+   "customers_held": 138809,
+   "rank_by_customers": 10,
+   "rank_by_minutes": 27
+  }
+ ],
+ "trend": [
+  {
+   "line": "Line 1 Yonge University",
+   "year": 2024,
+   "delays": 5196,
+   "delay_minutes": 38218,
+   "change_pct": null
+  },
+  {
+   "line": "Line 1 Yonge University",
+   "year": 2025,
+   "delays": 4595,
+   "delay_minutes": 35025,
+   "change_pct": -8.4
+  },
+  {
+   "line": "Line 1 Yonge University",
+   "year": 2026,
+   "delays": 4747,
+   "delay_minutes": 31468,
+   "change_pct": -10.2
+  },
+  {
+   "line": "Line 2 Bloor Danforth",
+   "year": 2024,
+   "delays": 3109,
+   "delay_minutes": 25238,
+   "change_pct": null
+  },
+  {
+   "line": "Line 2 Bloor Danforth",
+   "year": 2025,
+   "delays": 3320,
+   "delay_minutes": 24555,
+   "change_pct": -2.7
+  },
+  {
+   "line": "Line 2 Bloor Danforth",
+   "year": 2026,
+   "delays": 3829,
+   "delay_minutes": 29219,
+   "change_pct": 19.0
+  },
+  {
+   "line": "Line 4 Sheppard",
+   "year": 2024,
+   "delays": 267,
+   "delay_minutes": 2431,
+   "change_pct": null
+  },
+  {
+   "line": "Line 4 Sheppard",
+   "year": 2025,
+   "delays": 331,
+   "delay_minutes": 2995,
+   "change_pct": 23.2
+  },
+  {
+   "line": "Line 4 Sheppard",
+   "year": 2026,
+   "delays": 374,
+   "delay_minutes": 2495,
+   "change_pct": -16.7
   }
  ]
 }

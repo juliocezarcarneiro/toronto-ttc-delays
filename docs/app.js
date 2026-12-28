@@ -6,7 +6,7 @@ const hours = min => Math.round(min / 60);
 const NS = "http://www.w3.org/2000/svg";
 
 const titleCase = s => s.toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase())
-  .replace(/\bMc\b/, "MC");
+  .replace(/\bMc\b/, "MC").replace(/\bTmu\b/, "TMU");
 const shortLine = l => l.replace(/^(Line \d).*$/, "$1");
 const hourLabel = h => {
   const f = x => { const hh = x % 24; return (hh % 12 || 12) + (hh < 12 ? " AM" : " PM"); };
@@ -140,7 +140,7 @@ function drawHour() {
   const avg = (h.delay_minutes / h.delays).toFixed(1);
   const rankText = rank === 1 ? "The most of any hour of the weekday." : `Number ${rank} of 24 hours.`;
   answer(`Weekdays, ${hourLabel(pick.hour)}`, `${fmt(hours(h.delay_minutes))} hours lost`,
-    `${fmt(h.delays)} delays starting in this hour over 35 months, ${avg} minutes each on average. ${rankText}`,
+    `${fmt(h.delays)} delays starting in this hour over ${D.months.length} months, ${avg} minutes each on average. ${rankText}`,
     thin ? `Trains barely run in this hour, so this rests on only ${h.delays} delays.` : "Tap a column to jump to that hour.");
   columns($("chart"), Hs.map(x => ({
     value: x.delay_minutes, hi: x.hour === pick.hour,
@@ -170,6 +170,25 @@ function staticCharts() {
   })), { labelW: 240 });
 }
 
+function riders() {
+  hbars($("riders"), D.riders.map(s => ({
+    label: `${titleCase(s.station)}  ${shortLine(s.line)}`, value: s.customers_held,
+    valueLabel: `${fmt(s.customers_held / 1000)}K`, hi: s.rank_by_customers === 1
+  })), { labelW: 190, row: 30 });
+  const T = D.trend, last = Math.max(...T.map(t => t.year));
+  hbars($("trend"), T.map(t => ({
+    label: `${shortLine(t.line)}, ${t.year}`, value: t.delay_minutes,
+    valueLabel: `${fmt(hours(t.delay_minutes))} h`, hi: t.year === last
+  })), { labelW: 120, row: 28 });
+}
+
+function dates() {
+  const f = d => new Date(String(d).slice(0, 10) + "T12:00:00").toLocaleString("en-CA", { month: "long", year: "numeric" });
+  $("period").textContent = `TTC subway, ${f(D.summary.first_day)} to ${f(D.summary.last_day)}`;
+  $("lede").textContent = $("lede").textContent.replace("published for these months", `published for these ${D.months.length} months`);
+  $("trendMonths").textContent = `January to ${new Date(String(D.summary.last_day).slice(0, 10) + "T12:00:00").toLocaleString("en-CA", { month: "long" })}`;
+}
+
 function stats() {
   const s = D.summary;
   $("stats").innerHTML = [
@@ -183,6 +202,6 @@ document.querySelectorAll(".tabs button").forEach(b =>
   b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
 
 let rt;
-window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { render(); staticCharts(); }, 150); });
+window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { render(); staticCharts(); riders(); }, 150); });
 
-fetch("data.json").then(r => r.json()).then(d => { D = d; stats(); render(); staticCharts(); });
+fetch("data.json").then(r => r.json()).then(d => { D = d; dates(); stats(); render(); staticCharts(); riders(); });
