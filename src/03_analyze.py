@@ -16,6 +16,10 @@ def run() -> dict:
             con.execute(sql.replace("data/clean", str(ROOT / "data" / "clean")))
             continue
         df = con.execute(sql).df()
+        # sums of whole minutes and riders stay whole numbers, whatever version of DuckDB made them
+        for column in ("delay_minutes", "delay_hours", "customers_held", "year_before"):
+            if column in df:
+                df[column] = df[column].astype("Int64")
         df.to_csv(ROOT / "outputs" / f"{name}.csv", index=False)
         results[name] = df
     return results

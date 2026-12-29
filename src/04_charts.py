@@ -77,7 +77,7 @@ def main():
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.annotate("Service start: over half is track,\nsignal and power problems",
-                xy=(6, h.minutes_per_day[6]), xytext=(9.5, h.minutes_per_day[6] * 0.97),
+                xy=(6.4, h.minutes_per_day[6] * 0.95), xytext=(7.4, h.minutes_per_day[6] * 0.91),
                 color=INK, fontsize=10, arrowprops=dict(arrowstyle="-", color=MUTED))
     finish(fig, ax, "Weekday delays peak at 6 AM, not at rush hour",
            "Delay minutes on an average weekday, by the hour the delay started", "3-hours.png")
@@ -105,13 +105,15 @@ def main():
     y = y[~y.line.str.startswith("Line 4")]
     months = f"January to {pd.Timestamp(summary['last_day']).strftime('%B')}"
     fig, ax = plt.subplots(figsize=(10, 4.8))
+    hours_top = y[y.year == y.year.min()].delay_minutes.max() / 60
     for (line, g), colour in zip(y.groupby("line"), (NAVY, GOLD)):
         hours = g.delay_minutes / 60
         ink = MUTED if colour == NAVY else GOLD
         ax.plot(g.year, hours, color=colour, linewidth=2.6, marker="o", markersize=6)
+        above = hours.iloc[0] == hours_top   # the top line has its numbers above it, the other one below
         for x, v in zip(g.year, hours):
-            ax.annotate(f"{v:,.0f}", (x, v), xytext=(0, 10), textcoords="offset points", ha="center", color=ink, fontsize=10)
-        ax.annotate(line, (g.year.iloc[-1], hours.iloc[-1]), xytext=(26, -4), textcoords="offset points", color=ink, fontsize=11)
+            ax.annotate(f"{v:,.0f}", (x, v), xytext=(0, 10 if above else -20), textcoords="offset points", ha="center", color=ink, fontsize=10)
+        ax.annotate(line, (g.year.iloc[-1], hours.iloc[-1]), xytext=(26, 0 if above else -9), textcoords="offset points", color=ink, fontsize=11)
     ax.set_ylim(0, y.delay_minutes.max() / 60 * 1.15)
     ax.set_xlim(y.year.min() - 0.15, y.year.max() + 0.75)
     ax.set_xticks(sorted(y.year.unique()))
